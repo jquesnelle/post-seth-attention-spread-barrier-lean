@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An Unconditional Spread-Bounded Gap-Embedding Barrier for Disjointness"
+  description: >-
+    Unconditional lower bound for spread-bounded gap embeddings of Set Disjointness
+    DISJ_{4m} with no Euclidean norm bounds on query/key vectors and no bounds on
+    thresholds. Proves with explicit absolute constant c = 1/160 that every
+    (4m, p, d, Delta, W) spread-bounded gap embedding (m >= 1, d >= 1, 0 < Delta <= W)
+    satisfies (1/160) * sqrt(m) <= X * log(2 + d / X) where X = sqrt(W / Delta) * (p + 1),
+    addressing Open Problem 3 of Xiaoyu Li's "Fast Attention after SETH" (hexagon:2611.00132v1).
+  authors:
+    - "Jeffrey Quesnelle"
+  responsible_maintainers:
+    - "Jeffrey Quesnelle"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "cs.CC"
+    - "math.CO"
+  msc2020:
+    - "68Q17"
+    - "68Q25"
+    - "42C10"
+    - "68T07"
+
+sources:
+  - title: "An Unconditional Spread-Bounded Gap-Embedding Barrier for Disjointness"
+    authors:
+      - "Jeffrey Quesnelle"
+    type: "original-proof"
+    id: "https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/post_seth_attention_spread_barrier"
+    relationship: "other"
+    note: >-
+      Original proof discovered and formalized autonomously by Hermes Agent
+      (Nous Research) and verified in Lean 4; the companion exposition is published
+      in NousResearch/math-and-science.
+  - title: "Fast Attention after SETH: The Exact Exponent and the Hypotheses Behind It"
+    authors:
+      - "Xiaoyu Li"
+    id: "https://hexagonmath.org/works/2611.00132v1"
+    type: "paper"
+    location: "Open Problem 3 (prob:spread)"
+    relationship: "background"
+    note: "Poses the spread-bounded gap-embedding open problem addressed by this theorem."
+
+status:
+  scope: >-
+    Formally proves PostSethAttentionSpreadBarrier.spread_bounded_gap_embedding_barrier
+    with explicit witness c = 1/160 uniformly for all m >= 1, d >= 1, p >= 0, and
+    0 < Delta <= W, via row clamping, radical-form Chebyshev amplification, an explicit
+    shifted-square Lagrange dual witness, and a 6x4 orthogonal lift. Asymptotic corollaries
+    and sharpness remarks in the companion paper are outside Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "PostSethAttentionSpreadBarrier.spread_bounded_gap_embedding_barrier"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "frontier reasoning models via Hermes Agent"
+      framework: "Hermes Agent (hermes-proof-finder)"
+      tool_setup: >-
+        Autonomous two-phase proof discovery (Phase A cross-model research and
+        adversarial manuscript review; Phase B parallel Lean 4 formalization with
+        warm Lean LSP, lake build, #print axioms, and lake comparator --paranoid).
+      cost:
+        hardware: "API-only + local workstation for Lean 4 elaboration"
+  notes: >-
+    Discovered and formalized autonomously using Hermes Agent and the open-source
+    hermes-proof-finder plugin (https://github.com/NousResearch/proof-finder).
+    Maintained and verified by Jeffrey Quesnelle (Nous Research).
+
+fidelity:
+  divergences: >-
+    Challenge.lean states the existential form (exists c > 0) for every m >= 1 and d >= 1;
+    Solution.lean witnesses the explicit absolute constant c = 1/160. Companion asymptotic
+    regime tables in the paper are derived outside Lean.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Jeffrey Quesnelle"
+  notes: >-
+    Statement fidelity audited against Challenge.lean and Xiaoyu Li's Open Problem 3;
+    verified cleanly with lake build, #print axioms (standard axioms only), and
+    six-check lake comparator --paranoid (nanoda, Lean paranoid, lean4lean,
+    con-leche, con-ron, Lean default).
+
+alignment:
+  namespace: "PostSethAttentionSpreadBarrier"
+  statements:
+    - source: "Companion paper Theorem 1.2 (Open Problem 3 of hexagon:2611.00132v1)"
+      lean: "PostSethAttentionSpreadBarrier.spread_bounded_gap_embedding_barrier"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to Challenge.lean with explicit witness c = 1/160 in Solution.lean."
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib4. Produced with Hermes Agent and hermes-proof-finder
+  (Nous Research).
