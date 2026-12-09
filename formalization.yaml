@@ -95,12 +95,16 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Jeffrey Quesnelle"
+    - "Hermes Agent (automated cross-model referee)"
   notes: >-
-    Statement fidelity audited against Challenge.lean and Xiaoyu Li's Open Problem 3;
-    verified cleanly with lake build, #print axioms (standard axioms only), and
-    six-check lake comparator --paranoid (nanoda, Lean paranoid, lean4lean,
-    con-leche, con-ron, Lean default).
+    Statement-fidelity comparison of Challenge.lean against Open Problem 3
+    (prob:spread) of Xiaoyu Li (hexagon:2611.00132v1) was performed by Hermes
+    Agent's automated cross-model referee, separately from (1) the automated
+    companion manuscript review and (2) mechanical Lean 4 verification
+    (lake build, #print axioms, and six-kernel lake comparator --paranoid).
+    No human mathematician has independently audited Challenge.lean line by
+    line against the source problem; Jeffrey Quesnelle oversaw pipeline
+    execution and repository maintenance.
 
 alignment:
   namespace: "PostSethAttentionSpreadBarrier"
